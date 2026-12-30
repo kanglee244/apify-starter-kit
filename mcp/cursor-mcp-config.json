@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apifyComplianceApis": {
+      "url": "https://mcp.apify.com/?actors=customary_flatiron/eu-vies-vat-validator-api,customary_flatiron/korea-drug-safety-api",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

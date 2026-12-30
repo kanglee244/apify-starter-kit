@@ -1,0 +1,116 @@
+{
+  "id": "apifyEuViesVat01",
+  "name": "EU VIES VAT Bulk Validation (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1a2b3c4d-0001-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/customary_flatiron~eu-vies-vat-validator-api/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <YOUR_APIFY_TOKEN>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"validate-vat\",\n  \"vatNumbers\": [\n    \"IE6388047V\",\n    \"IE0000000A\"\n  ],\n  \"includeInvalid\": true,\n  \"maxConcurrency\": 2,\n  \"maxRetries\": 2\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "1a2b3c4d-0001-4000-8000-000000000002",
+      "name": "Validate EU VAT Numbers (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "vat-is-valid-true",
+              "leftValue": "={{ $json.isValid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1a2b3c4d-0001-4000-8000-000000000003",
+      "name": "Is VAT Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate EU VAT Numbers (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate EU VAT Numbers (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Is VAT Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "actorId": "customary_flatiron/eu-vies-vat-validator-api",
+    "templateNote": "Replace <YOUR_APIFY_TOKEN> with your Apify API token before running."
+  }
+}

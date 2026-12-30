@@ -1,0 +1,10 @@
+{
+  "mode": "validate-vat",
+  "vatNumbers": [
+    "IE6388047V",
+    "IE0000000A"
+  ],
+  "includeInvalid": true,
+  "maxConcurrency": 2,
+  "maxRetries": 2
+}

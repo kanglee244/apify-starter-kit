@@ -1,0 +1,6 @@
+{
+  "dataset": "drug-approvals",
+  "activeOnly": true,
+  "maxItems": 5,
+  "maxPages": 1
+}
