@@ -130,3 +130,11 @@ Run full checks **including live 256 MB Apify Cloud executions** (requires `APIF
 ```bash
 node scripts/verify-starter-kit.mjs --live
 ```
+
+---
+
+## License
+
+This repository is licensed under the [MIT License](./LICENSE).
+
+The MIT License applies only to the files in this repository; the Apify Actors themselves and the upstream data they retrieve are subject to separate terms of service and data-source usage terms.
